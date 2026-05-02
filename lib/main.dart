@@ -1,44 +1,44 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:hive_flutter/hive_flutter.dart';
-import 'screens/splash_screen.dart';
-import 'theme/app_theme.dart';
+import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'core/theme/app_theme.dart';
+import 'providers/chat_provider.dart';
+import 'providers/auth_provider.dart';
+import 'providers/memory_provider.dart';
+import 'screens/splash/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    debugPrint("Firebase initialization skipped or failed: $e");
+  }
 
-  // Initialize Hive
-  await Hive.initFlutter();
-
-  // Set preferred orientations
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.landscapeLeft,
-    DeviceOrientation.landscapeRight,
-  ]);
-
-  // Set system UI overlay style
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: Color(0xFF0A0A0F),
-      systemNavigationBarIconBrightness: Brightness.light,
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => ChatProvider()),
+        ChangeNotifierProvider(create: (_) => MemoryProvider()),
+      ],
+      child: const SiddhaBotApp(),
     ),
   );
-
-  runApp(const SiddhaMuxApp());
 }
 
-class SiddhaMuxApp extends StatelessWidget {
-  const SiddhaMuxApp({super.key});
+class SiddhaBotApp extends StatelessWidget {
+  const SiddhaBotApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'SiddhaMux',
+      title: 'SiddhaBot',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.light, // Forcing light mode as per user request
       home: const SplashScreen(),
     );
   }

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "829875187117",
+    "project_id": "siddhabot-5793f",
+    "storage_bucket": "siddhabot-5793f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:829875187117:android:b52e93d19ca540c594c524",
+        "android_client_info": {
+          "package_name": "com.siddhabot"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "829875187117-oigt2s0p6au3f6m0cq1f1pbic6s5blj2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZtG4nH8KXCeSC_YgQ7JbT8phiaTWnsCs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "829875187117-oigt2s0p6au3f6m0cq1f1pbic6s5blj2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
